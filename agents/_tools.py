@@ -77,3 +77,33 @@ def text_statistics(text: Annotated[str, "The text to analyze"]) -> str:
     word_count = len(text.split())
     line_count = len(text.split("\n"))
     return json.dumps({"charCount": char_count, "wordCount": word_count, "lineCount": line_count})
+
+
+# ========== Tool: Travel Decision — Mall Recommendation ==========
+@function_tool
+def recommend_malls(
+    location: Annotated[str, "用户当前所处位置的自然语言描述，例如「红莲南路地铁站附近」「北京市朝阳区望京SOHO」"],
+    required_shops: Annotated[str, "希望商场里同时具备的店铺或品牌名，多个用英文逗号分隔，例如「倍轻松,西厅村屋」。最多 4 个"],
+    radius: Annotated[int, "搜索半径，单位米，范围 100-50000；城市内一般传 5000"],
+) -> str:
+    """根据用户输入的位置检索附近商场，找出同时包含指定店铺的商场并按距离推荐。
+
+    返回 JSON：origin（解析后的位置名称/坐标）、full_matches（全部店铺命中的商场，
+    按距用户的距离升序）、partial_matches（部分命中的候选）；每个商场含
+    distance_m、address、matched_shops（店铺名/楼层/地址）、missing_shops。
+    距离来自高德地图 Web 服务 API，为 POI 直线距离，不是步行/驾车路线距离。
+    失败时返回 {"error": "..."}，请把原因转述给用户并给出下一步建议。
+    """
+    from ._amap import AMapError, recommend
+
+    shops = [s.strip() for s in re.split(r"[,，、;；]", required_shops or "") if s.strip()]
+    if not shops:
+        return json.dumps({"error": "请告诉我要找哪些店铺，例如「倍轻松,西厅村屋」。"}, ensure_ascii=False)
+
+    try:
+        result = recommend(location, shops, radius=radius)
+    except AMapError as exc:
+        return json.dumps({"error": str(exc)}, ensure_ascii=False)
+    except Exception as exc:
+        return json.dumps({"error": f"检索失败：{type(exc).__name__}: {exc}"}, ensure_ascii=False)
+    return json.dumps(result, ensure_ascii=False)

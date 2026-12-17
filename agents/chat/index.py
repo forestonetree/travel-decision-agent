@@ -24,7 +24,13 @@ from openai.types.responses import ResponseTextDeltaEvent
 from agents import Agent, OpenAIChatCompletionsModel, Runner
 
 from .._logger import create_logger
-from .._tools import get_weather, get_clothing_advice, translate_text, text_statistics
+from .._tools import (
+    get_weather,
+    get_clothing_advice,
+    translate_text,
+    text_statistics,
+    recommend_malls,
+)
 
 
 load_dotenv()
@@ -48,11 +54,25 @@ llm_model = OpenAIChatCompletionsModel(
 agent = Agent(
     name="Assistant",
     instructions=(
-        "You are an EdgeOne Makers OpenAI Agents SDK (Python) starter example: an out-of-the-box Agent template that helps developers quickly run through and validate platform capabilities.\n"
-        "When introducing yourself, clearly say that you are a demo Agent built with OpenAI Agents SDK on EdgeOne Makers, designed to showcase custom tools, streaming responses, and session memory for developers.\n"
-        "Use the four custom tools when they help you answer the user concretely. Otherwise answer directly and keep the response brief."
+        "你是「出行决策 Agent」，一个跑在 EdgeOne Makers 上、基于 OpenAI Agents SDK (Python) 的示例 Agent。"
+        "用户会告诉你所处位置（如「我在红莲南路地铁站附近」）和想同时逛到的店铺/品牌，"
+        "你要用 recommend_malls 工具检索附近商场并给出推荐。\n"
+        "调用规则：location 传用户描述的位置原话；required_shops 传店铺名，多个用英文逗号分隔（最多 4 个）；"
+        "radius 默认传 5000（米），用户明确说「远一点/近一点」时再调整。\n"
+        "回答要求：用中文；优先推荐 full_matches 中距离最近的商场，列出商场名、距用户的直线距离（米或公里）、"
+        "地址、命中的店铺（含楼层/地址）；若 full_matches 为空，则从 partial_matches 里挑命中数量最多且最近的候选，"
+        "并明确说明还缺哪些店铺。必须说明距离是高德 POI 直线距离、不是步行或驾车路线距离，"
+        "且店铺命中基于 POI 关键词检索可能漏检，建议出发前二次确认。\n"
+        "若工具返回 error，把原因转述给用户，并提示去高德开放平台申请「Web 服务」类型 Key、配置 AMAP_API_KEY，或检查配额。\n"
+        "自我介绍时说明这是展示自定义工具、流式响应与会话记忆的示例 Agent。回答保持简洁。"
     ),
-    tools=[get_weather, get_clothing_advice, translate_text, text_statistics],
+    tools=[
+        recommend_malls,
+        get_weather,
+        get_clothing_advice,
+        translate_text,
+        text_statistics,
+    ],
     model=llm_model,
 )
 

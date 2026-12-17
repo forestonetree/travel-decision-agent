@@ -24,14 +24,16 @@ import { I18nProvider, LangToggle, useT, MessageKeys } from './i18n';
 import { deleteSnapshot, loadSnapshot, saveSnapshot } from './lib/chatUiStore';
 import styles from './App.module.css';
 
-const LAMP_IDS = ['get_weather', 'get_clothing_advice', 'translate_text', 'text_statistics'] as const;
+const LAMP_IDS = ['recommend_malls', 'get_weather', 'get_clothing_advice', 'translate_text', 'text_statistics'] as const;
 const LAMP_ICONS: Record<string, string> = {
+  recommend_malls: '◎',
   get_weather: '☀️',
   get_clothing_advice: '👔',
   translate_text: '🌐',
   text_statistics: '📊',
 };
 const LAMP_I18N_KEYS: Record<string, string> = {
+  recommend_malls: 'tool.malls',
   get_weather: 'tool.weather',
   get_clothing_advice: 'tool.clothing',
   translate_text: 'tool.translate',

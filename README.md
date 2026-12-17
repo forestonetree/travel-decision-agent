@@ -25,6 +25,16 @@ A minimal, production-shaped Python starter that wires the OpenAI Agents SDK int
 | `AI_GATEWAY_API_KEY` | Yes | Model gateway API key. Use your Makers Models API Key, or any OpenAI-compatible provider key. |
 | `AI_GATEWAY_BASE_URL` | Yes | Gateway base URL. For Makers Models, use `https://ai-gateway.edgeone.link/v1`. |
 | `AI_GATEWAY_MODEL` | No | Model ID. Defaults to `@makers/deepseek-v4-flash` (a free built-in model). |
+| `AMAP_API_KEY` | Yes, for mall recommendation | AMap (Gaode) **Web Service** key used by `recommend_malls` for geocoding and POI search. Apply at https://console.amap.com/dev/key/app (Application → Add Key → platform "Web 服务"). |
+
+## Travel decision tool
+
+`recommend_malls` takes a location and a comma-separated list of shops, then resolves the
+location (`/v3/place/text`, falling back to `/v3/geocode/geo`), lists nearby malls via
+`/v3/place/around` with typecode `060100`, checks each mall for every shop keyword within
+300 m, and ranks by "all shops matched → distance". Distances are POI straight-line
+distances in metres, not walking/driving routes. Only the compliant domestic provider
+AMap is used; no key is shipped with the code.
 
 This template follows the OpenAI-compatible standard — point these at Makers Models or any compatible provider.
 

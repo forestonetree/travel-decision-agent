@@ -1,22 +1,23 @@
 const zh = {
   // Header
-  "app.title": "OpenAI Agents Starter",
-  "app.subtitle": "运行在 EdgeOne Makers 上，支持会话记忆、Agent Tools",
+  "app.title": "出行决策 Agent",
+  "app.subtitle": "输入位置 + 想逛的店，检索附近商场并按距离推荐",
 
   // Empty state
-  "empty.title": "OpenAI Agents Starter",
-  "empty.hint": "我是运行在 EdgeOne 环境中的 OpenAI Agents，支持自定义工具、会话记忆，并帮助你完成天气查询、穿衣建议、翻译和文本统计。",
-  "empty.features": "EdgeOne Store · Session Memory · Agent Tools",
+  "empty.title": "出行决策 Agent",
+  "empty.hint": "告诉我你在哪、想去哪些店，我会用高德地图检索附近商场，找出同时具备这些店铺、离你最近的那一个，并给出距离、地址和店铺信息。",
+  "empty.features": "高德地图 POI · 会话记忆 · Agent Tools",
 
   // Chat input
-  "chat.placeholder": "发消息…  ⏎ 发送 · Shift+⏎ 换行",
-  "chat.hint": "由 OpenAI Agents SDK + EdgeOne Makers 驱动 · 仅供演示",
+  "chat.placeholder": "例如：我在红莲南路地铁站附近…  ⏎ 发送 · Shift+⏎ 换行",
+  "chat.hint": "由 OpenAI Agents SDK + EdgeOne Makers 驱动 · 地图数据来自高德地图 Web 服务 API",
 
   // Preset questions
-  "preset.1": "现在北京天气怎么样，有什么穿衣建议吗？",
+  "preset.1": "我在红莲南路地铁站附近，想去一个既有倍轻松又有西厅村屋、离得近的商场，帮我推荐。",
   "preset.2": "帮我翻译英文\"你好，欢迎来到北京！\"，并统计翻译字符数。",
 
   // Tool indicators
+  "tool.malls": "商场推荐",
   "tool.weather": "天气查询",
   "tool.clothing": "穿衣建议",
   "tool.translate": "文本翻译",

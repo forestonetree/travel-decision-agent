@@ -1,22 +1,23 @@
 const en = {
   // Header
-  "app.title": "OpenAI Agents Starter",
-  "app.subtitle": "Running on EdgeOne Makers with session memory & Agent Tools",
+  "app.title": "Travel Decision Agent",
+  "app.subtitle": "Tell me where you are and what shops you want — I'll recommend nearby malls",
 
   // Empty state
-  "empty.title": "OpenAI Agents Starter",
-  "empty.hint": "I'm an OpenAI Agent running on EdgeOne with custom tools and session memory. I can help with weather, clothing advice, translation, and text statistics.",
-  "empty.features": "EdgeOne Store · Session Memory · Agent Tools",
+  "empty.title": "Travel Decision Agent",
+  "empty.hint": "Tell me your location and the shops you want to visit. I'll search nearby malls via AMap, find the closest one that has all of them, and show distance, address and shop details.",
+  "empty.features": "AMap POI · Session Memory · Agent Tools",
 
   // Chat input
-  "chat.placeholder": "Type a message...  ⏎ Send · Shift+⏎ Newline",
-  "chat.hint": "Powered by OpenAI Agents SDK + EdgeOne Makers · Demo only",
+  "chat.placeholder": "e.g. I'm near Honglian South Road subway station...  ⏎ Send · Shift+⏎ Newline",
+  "chat.hint": "Powered by OpenAI Agents SDK + EdgeOne Makers · Map data from AMap Web Service API",
 
   // Preset questions
-  "preset.1": "What is the weather like in Beijing now? Any clothing suggestions?",
+  "preset.1": "I'm near Honglian South Road station. Recommend the closest mall that has both breo and Xiting Cunwu.",
   "preset.2": "Translate \"Hello, welcome to Beijing!\" into Chinese and count the characters.",
 
   // Tool indicators
+  "tool.malls": "Mall finder",
   "tool.weather": "Weather",
   "tool.clothing": "Clothing",
   "tool.translate": "Translate",
